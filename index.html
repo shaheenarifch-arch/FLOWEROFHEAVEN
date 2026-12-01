@@ -282,7 +282,7 @@ function draw(){var m=L.map(el,{scrollWheelZoom:false}).setView(PIN,16);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
 var g=L.polygon(FARM,{color:"#c2185b",weight:4,fillColor:"#e91e63",fillOpacity:.25}).addTo(m);
 var html='<b>Chairman Rose Garden</b><br>4-acre rose farm, Bhaddar, Kharian<br><a href="https://www.google.com/maps/search/?api=1&query=32.786611%2C73.987500" target="_blank" rel="noopener">Open in Google Maps</a>';
-g.bindPopup(html);L.marker(PIN,{title:"Chairman Rose Garden"}).addTo(m).bindPopup(html);m.fitBounds(g.getBounds(),{padding:[60,60]})}
+g.bindPopup(html);L.marker(PIN,{title:"Chairman Rose Garden"}).addTo(m).bindPopup(html);m.fitBounds(g.getBounds(),{padding:[60,60],maxZoom:16})}
 if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:"300px"});o.observe(el)}else load()})();
 /* === end FOHFarmMap === */
 </script>
