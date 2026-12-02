@@ -36,7 +36,7 @@ footer{background:#3e4c45;color:#eef3ef;margin-top:48px;padding:40px 0 26px;font
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}.fg h4{font:600 15px "DM Sans",sans-serif;margin:0 0 10px;color:#fff}.fg a{display:block;text-decoration:none;margin:5px 0;opacity:.9}.fg a:hover{opacity:1;text-decoration:underline}
 .nl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nl input[type=email]{flex:1;min-width:200px;padding:10px 14px;border-radius:99px;border:0;font:inherit}.nl button{padding:10px 18px;border-radius:99px;border:0;background:var(--rose);color:#fff;font-weight:600;cursor:pointer}.nl .consent{flex-basis:100%;font-size:12px;opacity:.85}.sr{position:absolute;left:-9999px}
 .soc{display:flex;gap:12px;margin-top:14px}.soc a{display:inline-flex;margin:0}
-.fb{border-top:1px solid rgba(255,255,255,.18);margin-top:26px;padding-top:16px;font-size:13px;opacity:.85}
+.fb{border-top:1px solid rgba(255,255,255,.18);margin-top:22px;padding-top:14px;padding-bottom:calc(18px + env(safe-area-inset-bottom));font-size:11.5px;line-height:1.55;opacity:.85;overflow-wrap:anywhere}
 /* === Nationwide delivery section (.nd) === */
 .nd{padding:clamp(36px,5vw,64px) 0 0}
 .nd-panel{background:linear-gradient(135deg,#fff 0,var(--rose-soft) 100%);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,56px);box-shadow:0 20px 50px -30px rgba(194,85,122,.45);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,56px);align-items:center}
