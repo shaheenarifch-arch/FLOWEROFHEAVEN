@@ -28,7 +28,7 @@ jobs:
                   continue
               s0 = s = p.read_text(encoding="utf-8", errors="ignore")
               s = old.sub("", s)
-              if "chambelli.getservices.ai/widget.js" not in s and not skip.search(rel):
+              if "chambelli.getservices.ai/widget.js" not in s and not skip.search(rel) and not rel.startswith(("uae/", "saudi/")):  # Chambelli picks do not ship to the Gulf
                   m = re.search(r"<main[^>]*>\n?", s)
                   a = s.rfind("</article>")
                   if m and "site-shell" in m.group() and a > m.end():
