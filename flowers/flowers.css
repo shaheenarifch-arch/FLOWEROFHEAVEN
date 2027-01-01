@@ -94,4 +94,4 @@ footer{background:#3e4c45;color:#eef3ef;margin-top:48px;padding:40px 0 26px;font
 @media(max-width:900px){.fl-top,.co{grid-template-columns:1fr}.co aside{position:static;order:-1}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.co .two,.co .three{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 /* The Chambelli carousel arrows stick out a little; keep them from widening the page */
-body{overflow-x:clip}
+main{overflow-x:clip}
