@@ -126,6 +126,8 @@
       var s = $(id); s.appendChild(el("option", { value: "", text: "Choose…" }));
       STATES.forEach(function (st) { s.appendChild(el("option", { value: st, text: st })); });
     });
+    // Words written on the home-page card (kept in this browser only) fill the card message.
+    try { var note = sessionStorage.getItem("foh_card"); if (note && !$("co-card").value) $("co-card").value = note.slice(0, 200); } catch (x) {}
     counter("co-card", "co-card-count", 200);
     counter("co-instr", "co-instr-count", 100);
     ["r-zip", "c-zip", "c-phone", "r-phone", "cc-num", "cc-cvv"].forEach(function (id) {
