@@ -134,6 +134,16 @@
       $(id).addEventListener("input", function () { var max = +$(id).getAttribute("maxlength") || 20; $(id).value = $(id).value.replace(/[^\d]/g, "").slice(0, max); });
     });
 
+    // Florist One still in Test mode: real cards are not charged and nothing is delivered, so ordering stays off.
+    // This lifts by itself once Florist One makes the API key Live. To place test orders, add &test=1 to the address.
+    var paused = false;
+    if (qs("test") !== "1") call("/payment-key").then(function (k) {
+      if (!/^https:\/\/jstest\./.test(k.scriptUrl || "")) return;
+      paused = true; btn.disabled = true; btn.textContent = "Ordering opens soon";
+      msg.className = "nd-status";
+      msg.textContent = "Online flower orders open soon. Please don't enter card details yet. Questions? Email agents@getservices.ai.";
+    }).catch(function () {});
+
     if (!code) { showProductError("Please choose a bouquet first."); return; }
     call("/product?code=" + encodeURIComponent(code)).then(function (d) {
       product = d.product;
@@ -176,11 +186,12 @@
       $("t-del").textContent = t ? money(t.delivery) : "–";
       $("t-tax").textContent = t ? money(t.tax) : "–";
       $("t-total").textContent = t ? money(t.total) : "–";
-      btn.textContent = t ? "Place order · " + money(t.total) : "Place order";
+      if (!paused) btn.textContent = t ? "Place order · " + money(t.total) : "Place order";
     }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (paused) return;
       msg.className = "nd-status"; msg.textContent = "";
       if (!form.reportValidity()) return;
       var exp = $("cc-exp").value.replace(/\s/g, "").split("/");
