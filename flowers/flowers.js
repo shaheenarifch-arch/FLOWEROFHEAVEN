@@ -126,11 +126,23 @@
       var s = $(id); s.appendChild(el("option", { value: "", text: "Choose…" }));
       STATES.forEach(function (st) { s.appendChild(el("option", { value: st, text: st })); });
     });
+    // Words written on the home-page card (kept in this browser only) fill the card message.
+    try { var note = sessionStorage.getItem("foh_card"); if (note && !$("co-card").value) $("co-card").value = note.slice(0, 200); } catch (x) {}
     counter("co-card", "co-card-count", 200);
     counter("co-instr", "co-instr-count", 100);
     ["r-zip", "c-zip", "c-phone", "r-phone", "cc-num", "cc-cvv"].forEach(function (id) {
       $(id).addEventListener("input", function () { var max = +$(id).getAttribute("maxlength") || 20; $(id).value = $(id).value.replace(/[^\d]/g, "").slice(0, max); });
     });
+
+    // Florist One still in Test mode: real cards are not charged and nothing is delivered, so ordering stays off.
+    // This lifts by itself once Florist One makes the API key Live. To place test orders, add &test=1 to the address.
+    var paused = false;
+    if (qs("test") !== "1") call("/payment-key").then(function (k) {
+      if (!/^https:\/\/jstest\./.test(k.scriptUrl || "")) return;
+      paused = true; btn.disabled = true; btn.textContent = "Ordering opens soon";
+      msg.className = "nd-status";
+      msg.textContent = "Online flower orders open soon. Please don't enter card details yet. Questions? Email agents@getservices.ai.";
+    }).catch(function () {});
 
     if (!code) { showProductError("Please choose a bouquet first."); return; }
     call("/product?code=" + encodeURIComponent(code)).then(function (d) {
@@ -174,11 +186,12 @@
       $("t-del").textContent = t ? money(t.delivery) : "–";
       $("t-tax").textContent = t ? money(t.tax) : "–";
       $("t-total").textContent = t ? money(t.total) : "–";
-      btn.textContent = t ? "Place order · " + money(t.total) : "Place order";
+      if (!paused) btn.textContent = t ? "Place order · " + money(t.total) : "Place order";
     }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (paused) return;
       msg.className = "nd-status"; msg.textContent = "";
       if (!form.reportValidity()) return;
       var exp = $("cc-exp").value.replace(/\s/g, "").split("/");

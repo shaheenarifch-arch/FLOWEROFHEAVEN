@@ -93,3 +93,5 @@ footer{background:#3e4c45;color:#eef3ef;margin-top:48px;padding:40px 0 26px;font
 .ty-card{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:18px 0}.ty-card img{width:110px;height:110px;object-fit:cover;border-radius:14px}
 @media(max-width:900px){.fl-top,.co{grid-template-columns:1fr}.co aside{position:static;order:-1}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.co .two,.co .three{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+/* The Chambelli carousel arrows stick out a little; keep them from widening the page */
+main{overflow-x:clip}
